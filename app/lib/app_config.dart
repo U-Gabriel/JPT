@@ -15,6 +15,8 @@ class AppConfig {
   static String get baseUrlS => url_s;
   static String get baseUrlDataset => url_dataset;
 
+  static String get notificationEndpoint => "$baseUrl/users/fcm-token";
+
   static String get loginEndpoint => "$baseUrl/login_app";
   static String get refreshEndpoint => "$baseUrl/login_app/refresh";
   static String get signupEndpoint => "$baseUrl/register";
