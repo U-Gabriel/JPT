@@ -109,7 +109,38 @@ class _AddNameMyObjectPageState extends State<AddNameMyObjectPage> {
                   ),
                 ),
 
-                const SizedBox(height: 40),
+                const SizedBox(height: 15),
+
+                // 4. Bouton de validation
+                SizedBox(
+                  width: double.infinity,
+                  height: 55,
+                  child: ElevatedButton(
+                    onPressed: () {
+                      if (_nameController.text.trim().isEmpty) {
+                        ScaffoldMessenger.of(context).showSnackBar(
+                          const SnackBar(content: Text("Le nom est obligatoire !"), backgroundColor: Colors.red),
+                        );
+                      } else {
+                        Navigator.pushNamed(
+                          context,
+                          '/add_wifi_information',
+                          arguments: {
+                            'id': plantId, // L'id que tu as récupéré via l'API
+                            'name': _nameController.text, // Le nom personnalisé que l'user vient de donner
+                          },
+                        );
+                      }
+                    },
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: Colors.green[700],
+                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+                    ),
+                    child: const Text("Continuer", style: TextStyle(fontSize: 18, color: Colors.white)),
+                  ),
+                ),
+
+                const SizedBox(height: 26),
                 const Divider(),
                 const SizedBox(height: 20),
 
@@ -151,34 +182,7 @@ class _AddNameMyObjectPageState extends State<AddNameMyObjectPage> {
 
                 const SizedBox(height: 40),
 
-                // 4. Bouton de validation
-                SizedBox(
-                  width: double.infinity,
-                  height: 55,
-                  child: ElevatedButton(
-                    onPressed: () {
-                      if (_nameController.text.trim().isEmpty) {
-                        ScaffoldMessenger.of(context).showSnackBar(
-                          const SnackBar(content: Text("Le nom est obligatoire !"), backgroundColor: Colors.red),
-                        );
-                      } else {
-                        Navigator.pushNamed(
-                          context,
-                          '/add_wifi_information',
-                          arguments: {
-                            'id': plantId, // L'id que tu as récupéré via l'API
-                            'name': _nameController.text, // Le nom personnalisé que l'user vient de donner
-                          },
-                        );
-                      }
-                    },
-                    style: ElevatedButton.styleFrom(
-                      backgroundColor: Colors.green[700],
-                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
-                    ),
-                    child: const Text("Continuer", style: TextStyle(fontSize: 18, color: Colors.white)),
-                  ),
-                ),
+
               ],
             ),
           );

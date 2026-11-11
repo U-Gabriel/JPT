@@ -1071,6 +1071,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get addObjectBtnNotFound => 'Je ne trouve pas ma plante';
 
   @override
+  String get addObjectBtnMultiplePlants => 'J\'ai plusieurs plantes dans mon pot';
+
+  @override
   String get addObjectBtnOtherUsage => 'Objet différent d\'un pot';
 
   @override

@@ -2159,6 +2159,12 @@ abstract class AppLocalizations {
   /// **'Je ne trouve pas ma plante'**
   String get addObjectBtnNotFound;
 
+  /// No description provided for @addObjectBtnMultiplePlants.
+  ///
+  /// In fr, this message translates to:
+  /// **'J\'ai plusieurs plantes dans mon pot'**
+  String get addObjectBtnMultiplePlants;
+
   /// No description provided for @addObjectBtnOtherUsage.
   ///
   /// In fr, this message translates to:

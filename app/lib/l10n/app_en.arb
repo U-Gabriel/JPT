@@ -424,6 +424,7 @@
   "addObjectFieldName": "Plant name",
   "addObjectFieldHint": "Search for a plant (e.g., Ficus...)",
   "addObjectBtnNotFound": "I can't find my plant",
+  "addObjectBtnMultiplePlants": "I have multiple plants in my pot",
   "addObjectBtnOtherUsage": "Device other than a pot",
   "addObjectOtherUsageDefaultTitle": "Smart device",
   "addObjectShopText": "If you haven't purchased your JackPote yet, let's head over to our store to grab one!",

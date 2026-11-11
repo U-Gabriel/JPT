@@ -214,7 +214,42 @@ class _AddMyObjectPageState extends State<AddMyObjectPage> {
 
             const SizedBox(height: 12), // Espace entre les deux gros boutons
 
-            // Deuxième bouton : Usage hors-végétal
+            // Deuxième bouton : J'ai plusieurs plantes
+            SizedBox(
+              width: double.infinity,
+              height: 48,
+              child: OutlinedButton.icon(
+                onPressed: () {
+                  Navigator.pushNamed(
+                    context,
+                    '/add_name_my_object',
+                    arguments: {
+                      'id': AppConfig.multiplePlantId, // ID transmis pour plusieurs plantes
+                      'title': "Multi-plantes",
+                    },
+                  );
+                },
+                icon: const Icon(Icons.grass, size: 18, color: Colors.green),
+                label: Text(
+                  AppLocalizations.of(context)!.addObjectBtnMultiplePlants,
+                  style: const TextStyle(
+                    fontSize: 15,
+                    fontWeight: FontWeight.w500,
+                    color: Colors.black87,
+                  ),
+                ),
+                style: OutlinedButton.styleFrom(
+                  side: BorderSide(color: Colors.grey[300]!),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(12),
+                  ),
+                ),
+              ),
+            ),
+
+            const SizedBox(height: 12), // Espace entre les deux gros boutons
+
+            // Troisième bouton : Usage hors-végétal
             SizedBox(
               width: double.infinity,
               height: 48, // Même taille pour une belle harmonie visuelle

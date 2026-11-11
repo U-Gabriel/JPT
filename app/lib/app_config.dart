@@ -9,6 +9,7 @@ class AppConfig {
   static const String url_dataset = "https://gdome.fr/api";
 
   static const int defaultPlantId = 5;
+  static const int multiplePlantId = 113;
   static const String defaultPlantTitle = "Joker";
 
   static String get baseUrl => url;

@@ -424,6 +424,7 @@
   "addObjectFieldName": "Nom de la plante",
   "addObjectFieldHint": "Rechercher une plante (ex: Ficus...)",
   "addObjectBtnNotFound": "Je ne trouve pas ma plante",
+  "addObjectBtnMultiplePlants": "J'ai plusieurs plantes dans mon pot",
   "addObjectBtnOtherUsage": "Objet différent d'un pot",
   "addObjectOtherUsageDefaultTitle": "Objet connecté",
   "addObjectShopText": "Si vous n'avez pas encore acheté votre objet GDOME, allons dans notre boutique pour nous dégoter votre pot !",

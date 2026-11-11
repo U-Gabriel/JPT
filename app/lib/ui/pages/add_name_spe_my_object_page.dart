@@ -102,7 +102,7 @@ class _AddNameSpeMyObjectPageState extends State<AddNameSpeMyObjectPage> {
               ),
             ),
 
-            const SizedBox(height: 100), // Laisse de l'espace pour équilibrer le manque de description
+            const SizedBox(height: 25), // Laisse de l'espace pour équilibrer le manque de description
 
             // 3. Bouton de validation (garde la même suite de tunnel)
             SizedBox(
