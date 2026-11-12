@@ -87,7 +87,7 @@ class _RootAppState extends State<RootApp> {
       _lastRegisteredPersonId = null; // Réinitialisation si déconnexion
       return MaterialApp(
         navigatorKey: navigatorKey,
-        title: 'Jackpot App',
+        title: 'Gdome',
         localizationsDelegates: const [
           AppLocalizations.delegate,
           GlobalMaterialLocalizations.delegate,
@@ -127,7 +127,7 @@ class _RootAppState extends State<RootApp> {
         ),
       ],
       child: MaterialApp(
-        title: 'Jackpot App',
+        title: 'Gdome',
         localizationsDelegates: const [
           AppLocalizations.delegate,
           GlobalMaterialLocalizations.delegate,

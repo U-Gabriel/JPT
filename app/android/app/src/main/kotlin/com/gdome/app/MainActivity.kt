@@ -1,4 +1,4 @@
-package com.jackpot.app
+package com.gdome.app
 
 import io.flutter.embedding.android.FlutterFragmentActivity
 
