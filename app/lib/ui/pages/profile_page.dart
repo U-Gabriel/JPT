@@ -133,7 +133,7 @@ class _ProfilePageState extends State<ProfilePage> {
                         style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: Colors.black87),
                       ),
 
-                      const SizedBox(height: 16),
+                      const SizedBox(height: 2),
 
                       // --- GRILLE DES CARD-BOUTONS (BENTO GRID STYLE) ---
                       GridView.count(
@@ -180,7 +180,7 @@ class _ProfilePageState extends State<ProfilePage> {
                       ),
 
 
-                      const SizedBox(height: 16), // Même espacement que la grille
+                      const SizedBox(height: 8), // Même espacement que la grille
 
                       _buildFullWidthMenuCard(
                         context,
