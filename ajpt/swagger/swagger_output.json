@@ -223,6 +223,37 @@
           "responses": {}
         }
       },
+      "/delete/app/me/jptgdome": {
+        "delete": {
+          "tags": [
+            "Authentification"
+          ],
+          "summary": "Supprime le compte de l'utilisateur connecté.",
+          "description": "Supprime définitivement l'utilisateur authentifié et ses données associées uniquement s'il ne possède aucun object_profile.",
+          "produces": [
+            "application/json"
+          ],
+          "responses": {
+            "200": {
+              "description": "Compte supprimé avec succès."
+            },
+            "401": {
+              "description": "Non autorisé."
+            },
+            "409": {
+              "description": "Suppression impossible : l'utilisateur possède encore des object_profile."
+            },
+            "500": {
+              "description": "Erreur interne du serveur."
+            }
+          },
+          "security": [
+            {
+              "Bearer": []
+            }
+          ]
+        }
+      },
       "/persons/me": {
         "get": {
           "tags": ["Personne"],

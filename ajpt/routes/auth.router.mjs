@@ -1,4 +1,4 @@
-import {Register, Authentication, RefreshToken, SendMailForgotPassword, ConfimationSimpleForgotPassword, ModificationForgotPassword, RegisterSendMail, RegisterAccount, SearchPersons, GetMyProfile, RemoveUser} from '../controllers/auth.controller.mjs'
+import {Register, Authentication, RefreshToken, SendMailForgotPassword, ConfimationSimpleForgotPassword, ModificationForgotPassword, RegisterSendMail, RegisterAccount, SearchPersons, GetMyProfile, RemoveUser, DeleteMyAccount} from '../controllers/auth.controller.mjs'
 
 
 import express from "express"
@@ -78,6 +78,11 @@ routerAuth.get("/persons/me", authToken, async (req, res) => {
  */
 routerAuth.post("/persons/delete", authToken, checkRoles([3]), async (req, res) => {
     const response = await RemoveUser(req.body);
+    res.status(response.code).send(response);
+});
+
+routerAuth.delete("/delete/app/me/jptgdome", authToken, async (req, res) => {
+    const response = await DeleteMyAccount(req);
     res.status(response.code).send(response);
 });
 

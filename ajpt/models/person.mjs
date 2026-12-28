@@ -485,4 +485,57 @@ const DeletePersonById = async (id_person) => {
 };
 
 
-export {Person, Add, GetByIdAndPassword, GetByIdAndPasswordVerified, ModifyLastConnexion, GenerateToken, RefreshAccessSession, SetPasswordReset, CheckResetCode, UpdatePasswordWithCode, SetRegisterVerification, FinalizeAccount, SearchPersonsByText, GetProfileById, DeletePersonById}
+const DeleteOwnAccountTransaction = async (id_person) => {
+    if (id_person == null) throw new Error("id_person is required");
+
+    const client = await pool.connect();
+    try {
+        await client.query("BEGIN");
+
+        // 1. Blocage si l'utilisateur possède au moins un object_profile
+        const { rows: profiles } = await client.query(
+            `SELECT COUNT(*)::int AS count FROM object_profile WHERE id_person = $1`,
+            [id_person]
+        );
+        if (profiles[0].count > 0) {
+            await client.query("ROLLBACK");
+            return { status: "HAS_OBJECT_PROFILES", count: profiles[0].count };
+        }
+
+        // 2. Nettoyage explicite des tables liées (sans poser de souci si vides)
+        await client.query(`DELETE FROM lnk_person_op_group WHERE id_person = $1`, [id_person]);
+        await client.query(`DELETE FROM notification WHERE id_person = $1`, [id_person]);
+        await client.query(`DELETE FROM lnk_person_parameter WHERE id_person = $1`, [id_person]);
+        await client.query(`DELETE FROM notice WHERE id_person = $1`, [id_person]);
+        await client.query(`DELETE FROM cart_item WHERE id_person = $1`, [id_person]);
+
+        await client.query(
+            `DELETE FROM order_item
+             WHERE id_order IN (SELECT id_order FROM orders WHERE id_person = $1)`,
+            [id_person]
+        );
+        await client.query(`DELETE FROM orders WHERE id_person = $1`, [id_person]);
+        await client.query(`DELETE FROM address WHERE id_person = $1`, [id_person]);
+
+        // 3. Suppression du compte
+        const { rows: deleted } = await client.query(
+            `DELETE FROM person WHERE id_person = $1 RETURNING id_person`,
+            [id_person]
+        );
+
+        if (deleted.length === 0) {
+            await client.query("ROLLBACK");
+            return { status: "NOT_FOUND" };
+        }
+
+        await client.query("COMMIT");
+        return { status: "DELETED", id_person: deleted[0].id_person };
+    } catch (error) {
+        await client.query("ROLLBACK");
+        throw error;
+    } finally {
+        client.release();
+    }
+};
+
+export {Person, Add, GetByIdAndPassword, GetByIdAndPasswordVerified, ModifyLastConnexion, GenerateToken, RefreshAccessSession, SetPasswordReset, CheckResetCode, UpdatePasswordWithCode, SetRegisterVerification, FinalizeAccount, SearchPersonsByText, GetProfileById, DeletePersonById, DeleteOwnAccountTransaction}

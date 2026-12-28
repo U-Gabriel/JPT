@@ -1,4 +1,4 @@
-import {Add, GetByIdAndPassword, GetByIdAndPasswordVerified, GenerateToken, RefreshAccessSession, ModifyLastConnexion, SetPasswordReset, CheckResetCode, UpdatePasswordWithCode, SetRegisterVerification, FinalizeAccount, SearchPersonsByText, GetProfileById, DeletePersonById} from '../models/person.mjs'
+import {Add, GetByIdAndPassword, GetByIdAndPasswordVerified, GenerateToken, RefreshAccessSession, ModifyLastConnexion, SetPasswordReset, CheckResetCode, UpdatePasswordWithCode, SetRegisterVerification, FinalizeAccount, SearchPersonsByText, GetProfileById, DeletePersonById, DeleteOwnAccountTransaction} from '../models/person.mjs'
 import { getForgotEmailHtml } from "../templates/forgot_mail_template.mjs";
 import { getRegisterEmailHtml } from "../templates/register_mail_template.mjs";
 import { getAlreadyRegisteredEmailHtml } from "../templates/already_registered_mail_template.mjs";
@@ -375,5 +375,42 @@ const RemoveUser = async (body = {}) => {
     }
 };
 
+/**
+ * Suppression de son propre compte (sans body)
+ * Bloqué si l'utilisateur possède au moins un object_profile
+ */
+const DeleteMyAccount = async (req) => {
+    const id_person = req.data?.id_person;
 
-export {Register, Authentication, RefreshToken, SendMailForgotPassword, ConfimationSimpleForgotPassword, ModificationForgotPassword, RegisterSendMail, RegisterAccount, SearchPersons, GetMyProfile, RemoveUser}
+    if (id_person == null) {
+        return new ResponseApi().InitUnauthorized("Non autorisé.");
+    }
+
+    try {
+        const result = await DeleteOwnAccountTransaction(id_person);
+
+        if (result.status === "HAS_OBJECT_PROFILES") {
+            const response = new ResponseApi().InitBadRequest(
+                "Impossible de supprimer le compte : supprimez ou détachez d'abord vos profils d'objets."
+            );
+            response.code = 409;
+            response.data = { reason: "HAS_OBJECT_PROFILES", object_profile_count: result.count };
+            return response;
+        }
+
+        if (result.status === "NOT_FOUND") {
+            return new ResponseApi().InitBadRequest("Compte introuvable.");
+        }
+
+        return new ResponseApi().InitOK({
+            message: "Compte et données associées supprimés avec succès.",
+            id_person: result.id_person
+        });
+    } catch (error) {
+        console.error("Erreur DeleteMyAccount :", error);
+        return new ResponseApi().InitInternalServer("Erreur technique lors de la suppression du compte.");
+    }
+};
+
+
+export {Register, Authentication, RefreshToken, SendMailForgotPassword, ConfimationSimpleForgotPassword, ModificationForgotPassword, RegisterSendMail, RegisterAccount, SearchPersons, GetMyProfile, RemoveUser, DeleteMyAccount}
