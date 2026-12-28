@@ -138,7 +138,8 @@ const RegisterAccount = async (body) => {
                 number_phone: updatedUser.number_phone,
                 id_role: updatedUser.id_role,
                 last_connexion: updatedUser.last_connexion,
-                token: updatedUser.token
+                token: updatedUser.token,
+                refresh_token: refreshToken
             }
         });
 
