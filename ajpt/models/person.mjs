@@ -492,9 +492,11 @@ const DeleteOwnAccountTransaction = async (id_person) => {
     try {
         await client.query("BEGIN");
 
-        // 1. Blocage si l'utilisateur possède au moins un object_profile
+        // 1. Blocage uniquement sur les profils d'objets actifs (activate = 1)
         const { rows: profiles } = await client.query(
-            `SELECT COUNT(*)::int AS count FROM object_profile WHERE id_person = $1`,
+            `SELECT COUNT(*)::int AS count
+             FROM object_profile
+             WHERE id_person = $1 AND activate = 1`,
             [id_person]
         );
         if (profiles[0].count > 0) {
@@ -502,8 +504,23 @@ const DeleteOwnAccountTransaction = async (id_person) => {
             return { status: "HAS_OBJECT_PROFILES", count: profiles[0].count };
         }
 
-        // 2. Nettoyage explicite des tables liées (sans poser de souci si vides)
-        await client.query(`DELETE FROM lnk_person_op_group WHERE id_person = $1`, [id_person]);
+        // 2. Nettoyage des liens de groupes rattachés aux object_profile (actifs ou inactifs)
+        await client.query(
+            `DELETE FROM lnk_person_op_group
+             WHERE id_person = $1
+                OR id_object_profile IN (
+                    SELECT id_object_profile FROM object_profile WHERE id_person = $1
+                )`,
+            [id_person]
+        );
+
+        // 3. Suppression des object_profile inactifs (activate <> 1) avant person
+        await client.query(
+            `DELETE FROM object_profile WHERE id_person = $1`,
+            [id_person]
+        );
+
+        // 4. Nettoyage explicite des autres tables liées
         await client.query(`DELETE FROM notification WHERE id_person = $1`, [id_person]);
         await client.query(`DELETE FROM lnk_person_parameter WHERE id_person = $1`, [id_person]);
         await client.query(`DELETE FROM notice WHERE id_person = $1`, [id_person]);
@@ -517,7 +534,7 @@ const DeleteOwnAccountTransaction = async (id_person) => {
         await client.query(`DELETE FROM orders WHERE id_person = $1`, [id_person]);
         await client.query(`DELETE FROM address WHERE id_person = $1`, [id_person]);
 
-        // 3. Suppression du compte
+        // 5. Suppression du compte
         const { rows: deleted } = await client.query(
             `DELETE FROM person WHERE id_person = $1 RETURNING id_person`,
             [id_person]
@@ -531,7 +548,11 @@ const DeleteOwnAccountTransaction = async (id_person) => {
         await client.query("COMMIT");
         return { status: "DELETED", id_person: deleted[0].id_person };
     } catch (error) {
-        await client.query("ROLLBACK");
+        try {
+            await client.query("ROLLBACK");
+        } catch (_) {
+            // Ignore si la transaction est déjà abortée côté Postgres
+        }
         throw error;
     } finally {
         client.release();
