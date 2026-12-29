@@ -33,6 +33,7 @@ class AppConfig {
   static String get profileEndpoint => "$baseUrl/persons/me";
   static String get categoryCatalogEndpoint => "$baseUrl/categories/my_catalog";
   static String get categoryFavoritesEndpoint => "$baseUrl/categories/my_favorites";
+  static String get deleteProfileEndpoint => "$baseUrl/delete/app/me/jptgdome";
 
   static String objectProfilesEndpointCreate() => "$baseUrl/object_profile/create/init";
   static String objectProfilesEndpointList() => "$baseUrl/object_profile/resume/byperson";

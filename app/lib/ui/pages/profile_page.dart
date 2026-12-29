@@ -1,4 +1,6 @@
 import 'package:app/l10n/generated/app_localizations.dart';
+import 'package:app/ui/pages/widget/popup/account_deletion_blocked_dialog.dart';
+import 'package:app/ui/pages/widget/popup/delete_account_dialog.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:shimmer/shimmer.dart';
@@ -16,9 +18,12 @@ class _ProfilePageState extends State<ProfilePage> {
   final UserService _userService = UserService();
   Future<Map<String, dynamic>?>? _profileFuture;
 
+
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
+    if (_profileFuture != null) return;
+
     final authProvider = Provider.of<AuthProvider>(context, listen: false);
     if (authProvider.isLoggedIn && authProvider.accessToken != null) {
       _profileFuture = _userService.fetchMyProfile();
@@ -82,7 +87,7 @@ class _ProfilePageState extends State<ProfilePage> {
                               radius: 38,
                               backgroundColor: Colors.white,
                               child: Text(
-                                pseudo.substring(0, 1).toUpperCase(),
+                                pseudo.isNotEmpty ? pseudo.substring(0, 1).toUpperCase() : "?",
                                 style: const TextStyle(fontSize: 32, fontWeight: FontWeight.bold, color: Color(0xFF2E7D32)),
                               ),
                             ),
@@ -212,6 +217,30 @@ class _ProfilePageState extends State<ProfilePage> {
                         ),
                       ),
                       const SizedBox(height: 20),
+
+                      // --- ZONE SENSIBLE : SUPPRESSION DE COMPTE ---
+                      Center(
+                        child: TextButton(
+                          onPressed: _isDeletingAccount
+                              ? null
+                              : () => _handleDeleteAccount(context, authProvider, pseudo),
+                          child: _isDeletingAccount
+                              ? const SizedBox(
+                            width: 18,
+                            height: 18,
+                            child: CircularProgressIndicator(strokeWidth: 2),
+                          )
+                              : Text(
+                            "Supprimer mon compte",
+                            style: TextStyle(
+                              color: Colors.grey.shade600,
+                              fontSize: 13,
+                              decoration: TextDecoration.underline,
+                            ),
+                          ),
+                        ),
+                      ),
+                      SizedBox(height: MediaQuery.of(context).padding.bottom + 24),
                     ],
                   ),
                 ),
@@ -295,6 +324,45 @@ class _ProfilePageState extends State<ProfilePage> {
       ),
     );
   }
+
+  bool _isDeletingAccount = false;
+
+  Future<void> _handleDeleteAccount(
+      BuildContext context,
+      AuthProvider authProvider,
+      String pseudo,
+      ) async {
+    final shouldDelete = await DeleteAccountDialog.show(context, pseudo: pseudo);
+    if (!shouldDelete || !mounted) return;
+
+    setState(() => _isDeletingAccount = true);
+    final result = await _userService.deleteMyAccount();
+    if (!mounted) return;
+    setState(() => _isDeletingAccount = false);
+
+    if (result.success) {
+      await authProvider.logout();
+      if (context.mounted) {
+        Navigator.pushNamedAndRemoveUntil(context, '/', (route) => false);
+      }
+      return;
+    }
+
+    if (result.hasObjectProfiles) {
+      await AccountDeletionBlockedDialog.show(
+        context,
+        message: result.message,
+        objectProfileCount: result.objectProfileCount,
+        onManageObjects: () => Navigator.pushNamed(context, '/my_objects_catalog'),
+      );
+      return;
+    }
+
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(content: Text(result.message)),
+    );
+  }
+
 
   // --- SQUELETTE DE CHARGEMENT SHIMMER ---
   Widget _buildLoadingSkeleton() {

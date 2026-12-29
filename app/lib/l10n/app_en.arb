@@ -526,6 +526,24 @@
   "uvDisplayHigh": "High",
   "uvDisplayVeryHigh": "Very High",
   "uvDisplayCritical": "Critical!",
-  "batteryLowWarning": "Warning: Battery is low, please recharge your device."
+  "batteryLowWarning": "Warning: Battery is low, please recharge your device.",
+
+
+  "accountDeletionBlockedDialog": "=======================",
+
+  "accountDeletionBlockedTitle": "Deletion impossible",
+  "accountDeletionBlockedDesc": "You cannot delete the account. Before doing so, you must first delete all Gdome objects associated with you.",
+  "accountDeletionActiveProfiles": "Active object profiles: {count}",
+  "understoodButton": "Got it",
+  "myObjectsButton": "My objects",
+
+  "deleteAccountDialog": "=======================",
+
+  "deleteAccountTitle": "Permanent deletion",
+  "deleteAccountWarning": "You are about to permanently delete the account @{pseudo} and its associated data. This action cannot be undone.",
+  "deleteAccountConfirmPrompt": "Type {word} to confirm:",
+  "deleteAccountConfirmWord": "DELETE",
+  "cancelButton": "Cancel",
+  "deleteAccountConfirmButton": "Delete permanently"
 
 }

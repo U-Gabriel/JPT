@@ -526,6 +526,23 @@
   "uvDisplayHigh": "Élevé",
   "uvDisplayVeryHigh": "Très Élevé",
   "uvDisplayCritical": "Critique !",
-  "batteryLowWarning": "Attention votre batterie est faible, veuillez recharger l'objet."
+  "batteryLowWarning": "Attention votre batterie est faible, veuillez recharger l'objet.",
+
+  "accountDeletionBlockedDialog": "=======================",
+
+  "accountDeletionBlockedTitle": "Suppression impossible",
+  "accountDeletionBlockedDesc": "Impossible de supprimer le compte. Avant cela, il faut tout d'abord supprimer tous les objets Gdome associés à vous.",
+  "accountDeletionActiveProfiles": "Profils d'objets actifs : {count}",
+  "understoodButton": "Compris",
+  "myObjectsButton": "Mes objets",
+
+  "deleteAccountDialog": "=======================",
+
+  "deleteAccountTitle": "Suppression définitive",
+  "deleteAccountWarning": "Vous allez supprimer définitivement le compte @{pseudo} ainsi que vos données associées. Cette action est irréversible.",
+  "deleteAccountConfirmPrompt": "Saisissez {word} pour confirmer :",
+  "deleteAccountConfirmWord": "SUPPRIMER",
+  "cancelButton": "Annuler",
+  "deleteAccountConfirmButton": "Supprimer définitivement"
 
 }
