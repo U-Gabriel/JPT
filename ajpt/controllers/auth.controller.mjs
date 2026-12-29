@@ -123,11 +123,15 @@ const RegisterAccount = async (body) => {
             return new ResponseApi().InitBadRequest("Le code de validation est incorrect ou a expiré.");
         }
 
-        updatedUser.token = GenerateToken(updatedUser);
+        const generated = GenerateToken(updatedUser);
+        const accessToken = typeof generated === "string" ? generated : generated?.token;
+        const refreshToken = typeof generated === "object" && generated !== null
+            ? (generated.refreshToken ?? generated.refresh_token ?? null)
+            : null;
 
         sendWelcomeMail(updatedUser.mail);
 
-        return new ResponseApi().InitOK({ 
+        return new ResponseApi().InitOK({
             message: "Compte validé et profil mis à jour avec succès !",
             user: {
                 id_person: updatedUser.id_person,
@@ -138,7 +142,7 @@ const RegisterAccount = async (body) => {
                 number_phone: updatedUser.number_phone,
                 id_role: updatedUser.id_role,
                 last_connexion: updatedUser.last_connexion,
-                token: updatedUser.token,
+                token: accessToken,
                 refresh_token: refreshToken
             }
         });
@@ -148,7 +152,7 @@ const RegisterAccount = async (body) => {
         if (error.code === '23505') {
             return new ResponseApi().InitBadRequest("Ce pseudo ou cet email est déjà utilisé par un autre compte.");
         }
-        
+
         console.error("Erreur Validation Compte:", error);
         return new ResponseApi().InitInternalServer("Une erreur est survenue lors de la validation.");
     }
