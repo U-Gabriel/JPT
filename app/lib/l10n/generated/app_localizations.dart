@@ -62,7 +62,8 @@ import 'app_localizations_fr.dart';
 /// be consistent with the languages listed in the AppLocalizations.supportedLocales
 /// property.
 abstract class AppLocalizations {
-  AppLocalizations(String locale) : localeName = intl.Intl.canonicalizedLocale(locale.toString());
+  AppLocalizations(String locale)
+    : localeName = intl.Intl.canonicalizedLocale(locale.toString());
 
   final String localeName;
 
@@ -70,29 +71,28 @@ abstract class AppLocalizations {
     return Localizations.of<AppLocalizations>(context, AppLocalizations);
   }
 
-  static const LocalizationsDelegate<AppLocalizations> delegate = _AppLocalizationsDelegate();
+  static const LocalizationsDelegate<AppLocalizations> delegate =
+      _AppLocalizationsDelegate();
 
   /// A list of this localizations delegate along with the default localizations
   /// delegates.
   ///
   /// Returns a list of localizations delegates containing this delegate along with
-  /// GlobalMaterialLocalizations.delegate, GlobalCupertinoLocalizations.delegate,
-  /// and GlobalWidgetsLocalizations.delegate.
+  /// GlobalMaterialLocalizations.delegates.
   ///
   /// Additional delegates can be added by appending to this list in
   /// MaterialApp. This list does not have to be used at all if a custom list
   /// of delegates is preferred or required.
-  static const List<LocalizationsDelegate<dynamic>> localizationsDelegates = <LocalizationsDelegate<dynamic>>[
-    delegate,
-    GlobalMaterialLocalizations.delegate,
-    GlobalCupertinoLocalizations.delegate,
-    GlobalWidgetsLocalizations.delegate,
-  ];
+  static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
+      <LocalizationsDelegate<dynamic>>[
+        delegate,
+        ...GlobalMaterialLocalizations.delegates,
+      ];
 
   /// A list of this localizations delegate's supported locales.
   static const List<Locale> supportedLocales = <Locale>[
     Locale('en'),
-    Locale('fr')
+    Locale('fr'),
   ];
 
   /// No description provided for @welcomeMessage.
@@ -2704,9 +2704,88 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Attention votre batterie est faible, veuillez recharger l\'objet.'**
   String get batteryLowWarning;
+
+  /// No description provided for @accountDeletionBlockedDialog.
+  ///
+  /// In fr, this message translates to:
+  /// **'======================='**
+  String get accountDeletionBlockedDialog;
+
+  /// No description provided for @accountDeletionBlockedTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Suppression impossible'**
+  String get accountDeletionBlockedTitle;
+
+  /// No description provided for @accountDeletionBlockedDesc.
+  ///
+  /// In fr, this message translates to:
+  /// **'Impossible de supprimer le compte. Avant cela, il faut tout d\'abord supprimer tous les objets Gdome associés à vous.'**
+  String get accountDeletionBlockedDesc;
+
+  /// No description provided for @accountDeletionActiveProfiles.
+  ///
+  /// In fr, this message translates to:
+  /// **'Profils d\'objets actifs : {count}'**
+  String accountDeletionActiveProfiles(Object count);
+
+  /// No description provided for @understoodButton.
+  ///
+  /// In fr, this message translates to:
+  /// **'Compris'**
+  String get understoodButton;
+
+  /// No description provided for @myObjectsButton.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mes objets'**
+  String get myObjectsButton;
+
+  /// No description provided for @deleteAccountDialog.
+  ///
+  /// In fr, this message translates to:
+  /// **'======================='**
+  String get deleteAccountDialog;
+
+  /// No description provided for @deleteAccountTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Suppression définitive'**
+  String get deleteAccountTitle;
+
+  /// No description provided for @deleteAccountWarning.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vous allez supprimer définitivement le compte @{pseudo} ainsi que vos données associées. Cette action est irréversible.'**
+  String deleteAccountWarning(Object pseudo);
+
+  /// No description provided for @deleteAccountConfirmPrompt.
+  ///
+  /// In fr, this message translates to:
+  /// **'Saisissez {word} pour confirmer :'**
+  String deleteAccountConfirmPrompt(Object word);
+
+  /// No description provided for @deleteAccountConfirmWord.
+  ///
+  /// In fr, this message translates to:
+  /// **'SUPPRIMER'**
+  String get deleteAccountConfirmWord;
+
+  /// No description provided for @cancelButton.
+  ///
+  /// In fr, this message translates to:
+  /// **'Annuler'**
+  String get cancelButton;
+
+  /// No description provided for @deleteAccountConfirmButton.
+  ///
+  /// In fr, this message translates to:
+  /// **'Supprimer définitivement'**
+  String get deleteAccountConfirmButton;
 }
 
-class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {
+class _AppLocalizationsDelegate
+    extends LocalizationsDelegate<AppLocalizations> {
   const _AppLocalizationsDelegate();
 
   @override
@@ -2715,25 +2794,26 @@ class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> 
   }
 
   @override
-  bool isSupported(Locale locale) => <String>['en', 'fr'].contains(locale.languageCode);
+  bool isSupported(Locale locale) =>
+      <String>['en', 'fr'].contains(locale.languageCode);
 
   @override
   bool shouldReload(_AppLocalizationsDelegate old) => false;
 }
 
 AppLocalizations lookupAppLocalizations(Locale locale) {
-
-
   // Lookup logic when only language code is specified.
   switch (locale.languageCode) {
-    case 'en': return AppLocalizationsEn();
-    case 'fr': return AppLocalizationsFr();
+    case 'en':
+      return AppLocalizationsEn();
+    case 'fr':
+      return AppLocalizationsFr();
   }
 
   throw FlutterError(
     'AppLocalizations.delegate failed to load unsupported locale "$locale". This is likely '
     'an issue with the localizations generation tool. Please file an issue '
     'on GitHub with a reproducible sample app and the gen-l10n configuration '
-    'that was used.'
+    'that was used.',
   );
 }

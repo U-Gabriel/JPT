@@ -112,7 +112,8 @@ class AuthProvider extends ChangeNotifier {
   }) async {
     final url = Uri.parse(AppConfig.validateAccountEndpoint);
     try {
-      final response = await http.patch(
+      final response = await http
+          .patch(
         url,
         headers: {'Content-Type': 'application/json'},
         body: jsonEncode({
@@ -121,37 +122,94 @@ class AuthProvider extends ChangeNotifier {
           "password": password,
           "code": code,
         }),
+      )
+          .timeout(const Duration(seconds: 15));
+
+      debugPrint("➡️ validateAccount status=${response.statusCode}");
+      debugPrint("➡️ validateAccount body=${response.body}");
+
+      final dynamic decoded = jsonDecode(response.body);
+      final Map<String, dynamic> body =
+      decoded is Map<String, dynamic> ? decoded : <String, dynamic>{};
+
+      final bool isHttpOk = response.statusCode == 200 || response.statusCode == 201;
+      final bool isApiOk = body['status']?.toString().toUpperCase() == "OK";
+
+      if (!isHttpOk || !isApiOk) {
+        final String message = body['message']?.toString().trim().isNotEmpty == true
+            ? body['message'].toString()
+            : "Code incorrect ou expiré.";
+        return {"success": false, "message": message};
+      }
+
+      final dynamic rawData = body['data'];
+      final Map<String, dynamic> data =
+      rawData is Map<String, dynamic> ? rawData : <String, dynamic>{};
+      final Map<String, dynamic> userData = data['user'] is Map<String, dynamic>
+          ? Map<String, dynamic>.from(data['user'] as Map<String, dynamic>)
+          : Map<String, dynamic>.from(data);
+
+      // Supporte les deux formats de réponse (token/refresh_token dans user ou dans data).
+      String? token = _extractNonEmptyString(userData['token'] ?? data['token']);
+      String? refreshToken = _extractNonEmptyString(
+        userData['refresh_token'] ??
+            userData['refreshToken'] ??
+            data['refresh_token'] ??
+            data['refreshToken'],
       );
 
-      final json = jsonDecode(response.body);
-
-      if (json['status']?.toString().toUpperCase() == "OK") {
-        final data = json['data'];
-        final userData = data['user'];
-
-        _accessToken = userData['token']?.toString();
-        final String? refreshToken = userData['refresh_token']?.toString();
-        _userId = userData['id_person']?.toString();
-        _pseudo = userData['pseudo']?.toString();
-
-        _userData = userData;
-        _user = userData;
-        _isAuthenticated = true;
-
-        final prefs = await SharedPreferences.getInstance();
-        if (_accessToken != null) await prefs.setString('token', _accessToken!);
-        if (refreshToken != null) await prefs.setString('refresh_token', refreshToken);
-        if (_userId != null) await prefs.setString('id_person', _userId!);
-        await prefs.setString('data', jsonEncode(userData));
-
-        notifyListeners();
-        return {"success": true, "message": "Compte validé et connecté !"};
-      } else {
-        return {"success": false, "message": json['message'] ?? "Code incorrect."};
+      // Repli propre sur login() si un token manque (évite une session incomplète ou un logout forcé).
+      if (token == null || refreshToken == null) {
+        final bool loggedIn = await login(pseudo, password);
+        if (loggedIn) {
+          return {"success": true, "message": "Compte validé et connecté !"};
+        }
+        return {
+          "success": false,
+          "message": "Compte validé, mais connexion automatique impossible.",
+        };
       }
+
+      final String resolvedId =
+          _extractNonEmptyString(userData['id_person'] ?? data['id_person']) ?? '';
+      final String resolvedPseudo =
+          _extractNonEmptyString(userData['pseudo'] ?? data['pseudo']) ?? pseudo;
+
+      userData['id_person'] = resolvedId;
+      userData['pseudo'] = resolvedPseudo;
+      userData['token'] = token;
+      userData['refresh_token'] = refreshToken;
+
+      _accessToken = token;
+      _userId = resolvedId.isNotEmpty ? resolvedId : null;
+      _pseudo = resolvedPseudo;
+      _userData = userData;
+      _user = userData;
+      _isAuthenticated = true;
+
+      final prefs = await SharedPreferences.getInstance();
+      await prefs.setString('token', token);
+      await prefs.setString('refresh_token', refreshToken);
+      if (resolvedId.isNotEmpty) {
+        await prefs.setString('id_person', resolvedId);
+      }
+      await prefs.setString('data', jsonEncode(userData));
+
+      notifyListeners();
+      return {"success": true, "message": "Compte validé et connecté !"};
+    } on FormatException {
+      return {"success": false, "message": "Réponse serveur invalide."};
     } catch (e) {
+      debugPrint("💥 Erreur validateAccount : $e");
       return {"success": false, "message": "Erreur technique : $e"};
     }
+  }
+
+  String? _extractNonEmptyString(dynamic value) {
+    if (value == null) return null;
+    if (value is Map || value is List || value is bool) return null;
+    final String str = value.toString().trim();
+    return str.isEmpty ? null : str;
   }
 
 

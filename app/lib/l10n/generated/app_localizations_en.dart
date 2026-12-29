@@ -30,7 +30,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get welcomeGdome => 'Welcome to GDOME';
 
   @override
-  String get systemeSentence => 'The smart home ecosystem that reimagines your relationship with nature and your home.';
+  String get systemeSentence =>
+      'The smart home ecosystem that reimagines your relationship with nature and your home.';
 
   @override
   String get iConnect => 'I\'m logging in';
@@ -42,19 +43,22 @@ class AppLocalizationsEn extends AppLocalizations {
   String get smartPots => 'Smart pots';
 
   @override
-  String get plantNeed => 'Your plants communicate their needs in real time thanks to our high-precision sensors.';
+  String get plantNeed =>
+      'Your plants communicate their needs in real time thanks to our high-precision sensors.';
 
   @override
   String get tomorrow => 'Tomorrow...';
 
   @override
-  String get bowlNeed => 'A growing ecosystem: smart pet bowls, pet care, and overall comfort.';
+  String get bowlNeed =>
+      'A growing ecosystem: smart pet bowls, pet care, and overall comfort.';
 
   @override
   String get newComany => 'A new company with you';
 
   @override
-  String get newComanyDesc => 'GDOME is a brand-new French company. Our mission is to combine respect for life with the smart features of the connected home, without compromising on design.';
+  String get newComanyDesc =>
+      'GDOME is a brand-new French company. Our mission is to combine respect for life with the smart features of the connected home, without compromising on design.';
 
   @override
   String get objectQuestion => 'Do you have any questions about our products?';
@@ -81,13 +85,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get myFavoritesEmptyTitle => 'No favorites yet';
 
   @override
-  String get myFavoritesEmptySubtitle => 'Add your favorite plants to find them here in a heartbeat.';
+  String get myFavoritesEmptySubtitle =>
+      'Add your favorite plants to find them here in a heartbeat.';
 
   @override
   String get myListEmptyTitle => 'Your collection is empty';
 
   @override
-  String get myListEmptySubtitle => 'Start adding your GDOME smart devices to track their health in real time.';
+  String get myListEmptySubtitle =>
+      'Start adding your GDOME smart devices to track their health in real time.';
 
   @override
   String get loginPage => '=======================';
@@ -135,7 +141,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get signupPage => '=======================';
 
   @override
-  String get signUpFailure => 'Sign up failed. This username or email may already be in use.';
+  String get signUpFailure =>
+      'Sign up failed. This username or email may already be in use.';
 
   @override
   String get oops => 'Oops!';
@@ -259,13 +266,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get forgotPasswordPage => '=======================';
 
   @override
-  String get failureSendMail => 'An error occurred while sending the email. Please check your connection or the entered address.';
+  String get failureSendMail =>
+      'An error occurred while sending the email. Please check your connection or the entered address.';
 
   @override
   String get retry => 'Retry';
 
   @override
-  String get enterMailRetrieve => 'Enter the email address associated with your account. We will send you a code to reset your password.';
+  String get enterMailRetrieve =>
+      'Enter the email address associated with your account. We will send you a code to reset your password.';
 
   @override
   String get sendTheCodeMaj => 'SEND THE CODE';
@@ -292,7 +301,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get invalidCode => 'Invalid code';
 
   @override
-  String get incorrectCode => 'The code entered is incorrect or has expired. Please try again.';
+  String get incorrectCode =>
+      'The code entered is incorrect or has expired. Please try again.';
 
   @override
   String get enterCodeDigits => 'Enter the 6-digit code sent to';
@@ -316,7 +326,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get expiredCode => 'The code has expired or is invalid.';
 
   @override
-  String get passwordChangeNoConnected => 'Password changed, but connection error. Please log in manually.';
+  String get passwordChangeNoConnected =>
+      'Password changed, but connection error. Please log in manually.';
 
   @override
   String get updatePassword => 'Password updated !';
@@ -325,7 +336,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get autoLoginLoading => 'Automatic login in progress...';
 
   @override
-  String get successPasswordConnectOk => 'Password successfully changed! You can now log in.';
+  String get successPasswordConnectOk =>
+      'Password successfully changed! You can now log in.';
 
   @override
   String get loginBackMaj => 'BACK TO LOGIN';
@@ -334,7 +346,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get newPasswordLine => 'New\npassword';
 
   @override
-  String get createNewStrongPassword => 'Create a strong password to secure your account.';
+  String get createNewStrongPassword =>
+      'Create a strong password to secure your account.';
 
   @override
   String get newPassword => 'New password';
@@ -391,7 +404,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get experienceBack => 'We value your experience';
 
   @override
-  String get experienceBackDesc => 'Because we know that things aren\'t always perfect, your feedback is valuable to help the new GDOME adventure improve every day.';
+  String get experienceBackDesc =>
+      'Because we know that things aren\'t always perfect, your feedback is valuable to help the new GDOME adventure improve every day.';
 
   @override
   String get noticeSubject => 'Subject of the notice';
@@ -433,13 +447,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get emptyNoticeTitle => 'No feedback submitted';
 
   @override
-  String get emptyNoticeDesc => 'Your suggestions for improvement will appear here.';
+  String get emptyNoticeDesc =>
+      'Your suggestions for improvement will appear here.';
 
   @override
   String get deleteNoticeTitle => 'Delete feedback';
 
   @override
-  String get deleteNoticeConfirm => 'Are you sure you want to delete this feedback?';
+  String get deleteNoticeConfirm =>
+      'Are you sure you want to delete this feedback?';
 
   @override
   String get cancel => 'Cancel';
@@ -586,7 +602,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get congratulationsD => 'Congratulations!';
 
   @override
-  String get validateOrder => 'Your order has been successfully validated and is being prepared.';
+  String get validateOrder =>
+      'Your order has been successfully validated and is being prepared.';
 
   @override
   String get yourOrderMaj => 'YOUR ORDER';
@@ -633,7 +650,8 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get paymentErrorGeneric => 'An error occurred during payment. Please try again.';
+  String get paymentErrorGeneric =>
+      'An error occurred during payment. Please try again.';
 
   @override
   String btnConfirmAndPay(Object price) {
@@ -668,7 +686,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get enterAddressD => 'Enter your address...';
 
   @override
-  String get additionalInformationD => 'Additional information (Apartment, Floor...)';
+  String get additionalInformationD =>
+      'Additional information (Apartment, Floor...)';
 
   @override
   String get postalCodeD => 'Postal Code';
@@ -711,7 +730,8 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get wifiRangeWarning => 'Make sure your device is within range during modification.';
+  String get wifiRangeWarning =>
+      'Make sure your device is within range during modification.';
 
   @override
   String get wifiSsidLabel => 'Network Name (SSID)';
@@ -756,34 +776,40 @@ class AppLocalizationsEn extends AppLocalizations {
   String get wifiStatusSearchTitle => 'Searching for device...';
 
   @override
-  String get wifiStatusSearchSubtitle => 'Make sure the device is nearby and turned on. Activate manual mode on your device and press the BLUE button.';
+  String get wifiStatusSearchSubtitle =>
+      'Make sure the device is nearby and turned on. Activate manual mode on your device and press the BLUE button.';
 
   @override
   String get wifiStatusProcessingTitle => 'Attempting to connect...';
 
   @override
-  String get wifiStatusProcessingSubtitle => 'The device is trying to join your WiFi. The blue LED should blink.';
+  String get wifiStatusProcessingSubtitle =>
+      'The device is trying to join your WiFi. The blue LED should blink.';
 
   @override
   String get wifiStatusSuccessTitle => 'All set!';
 
   @override
-  String get wifiStatusSuccessSubtitle => 'The device is now connected. The blue LED should turn off.';
+  String get wifiStatusSuccessSubtitle =>
+      'The device is now connected. The blue LED should turn off.';
 
   @override
   String get wifiStatusErrorTitle => 'An error occurred';
 
   @override
-  String get wifiStatusErrorSubtitleFallback => 'Please check that your WiFi SSID and password are correct.';
+  String get wifiStatusErrorSubtitleFallback =>
+      'Please check that your WiFi SSID and password are correct.';
 
   @override
-  String get wifiErrorBluetoothOff => 'Bluetooth is disabled. Please enable it to configure your device.';
+  String get wifiErrorBluetoothOff =>
+      'Bluetooth is disabled. Please enable it to configure your device.';
 
   @override
   String get wifiStatusBluetoothErrorTitle => 'Bluetooth Required';
 
   @override
-  String get wifiStatusBluetoothErrorSubtitle => 'Your Bluetooth is turned off. Please enable it in your phone settings to allow detection of your GDOME object.';
+  String get wifiStatusBluetoothErrorSubtitle =>
+      'Your Bluetooth is turned off. Please enable it in your phone settings to allow detection of your GDOME object.';
 
   @override
   String get wifiErrorScanFailed => 'Unable to scan surroundings.';
@@ -795,7 +821,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get wifiErrorTimeout => 'The device is taking too long to respond.';
 
   @override
-  String get wifiErrorWrongProfile => 'This pot belongs to another profile. Action denied. Please check pot ownership.';
+  String get wifiErrorWrongProfile =>
+      'This pot belongs to another profile. Action denied. Please check pot ownership.';
 
   @override
   String wifiErrorConnectionFailed(Object ssid) {
@@ -896,13 +923,16 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get addObjErrorNoResponse => 'The device is no longer responding. Profile canceled.';
+  String get addObjErrorNoResponse =>
+      'The device is no longer responding. Profile canceled.';
 
   @override
-  String get addObjErrorWifiFailed => 'The device could not connect to Wi-Fi. The profile was canceled.';
+  String get addObjErrorWifiFailed =>
+      'The device could not connect to Wi-Fi. The profile was canceled.';
 
   @override
-  String get addObjErrorNoResponseConn => 'The device is no longer responding. Connection canceled.';
+  String get addObjErrorNoResponseConn =>
+      'The device is no longer responding. Connection canceled.';
 
   @override
   String get loginD => 'Login';
@@ -941,16 +971,19 @@ class AppLocalizationsEn extends AppLocalizations {
   String get apiErrorTitle => 'API Error';
 
   @override
-  String get apiErrorCreateProfileFailed => 'Unable to create the device, please check your internet connection.';
+  String get apiErrorCreateProfileFailed =>
+      'Unable to create the device, please check your internet connection.';
 
   @override
   String get plantControlSwitches => '=======================';
 
   @override
-  String get plantControlReasonAuto => 'Manual watering unavailable: automatic mode is already managing your plant optimally.';
+  String get plantControlReasonAuto =>
+      'Manual watering unavailable: automatic mode is already managing your plant optimally.';
 
   @override
-  String get plantControlReasonOffline => 'Cannot water: the device is offline.';
+  String get plantControlReasonOffline =>
+      'Cannot water: the device is offline.';
 
   @override
   String get plantControlBtnWatering => 'WATERING IN PROGRESS...';
@@ -986,7 +1019,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get authRequiredTitle => 'Login Required';
 
   @override
-  String get authRequiredMessage => 'To access this feature, please log in or sign up. It\'s free and only takes a few minutes.';
+  String get authRequiredMessage =>
+      'To access this feature, please log in or sign up. It\'s free and only takes a few minutes.';
 
   @override
   String get authRequiredBtnLogin => 'LOG IN';
@@ -1001,7 +1035,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get connErrorDefaultTitle => 'Connection Error';
 
   @override
-  String get connErrorDefaultMessage => 'A connection error occurred. Please try again.';
+  String get connErrorDefaultMessage =>
+      'A connection error occurred. Please try again.';
 
   @override
   String get connErrorBtnCancel => 'Cancel';
@@ -1059,7 +1094,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get addObjectMainTitle => 'Link your device';
 
   @override
-  String get addObjectExplanation => 'If you own a JackPote smart device, you\'re in the right place! Let\'s start by linking your device to the app. To begin: which plant is this device for?';
+  String get addObjectExplanation =>
+      'If you own a JackPote smart device, you\'re in the right place! Let\'s start by linking your device to the app. To begin: which plant is this device for?';
 
   @override
   String get addObjectFieldName => 'Plant name';
@@ -1080,7 +1116,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get addObjectOtherUsageDefaultTitle => 'Smart device';
 
   @override
-  String get addObjectShopText => 'If you haven\'t purchased your JackPote yet, let\'s head over to our store to grab one!';
+  String get addObjectShopText =>
+      'If you haven\'t purchased your JackPote yet, let\'s head over to our store to grab one!';
 
   @override
   String get addObjectShopBtn => 'Go to store';
@@ -1092,7 +1129,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get gdomeStoreD => 'Store GDOME';
 
   @override
-  String get welcomeStoreD => 'Welcome to the store !\nComing soon... Stay tuned!';
+  String get welcomeStoreD =>
+      'Welcome to the store !\nComing soon... Stay tuned!';
 
   @override
   String get bowlDetailPage => '=======================';
@@ -1106,7 +1144,8 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get specificAnimalDesignWillBeHere => 'The specific animal design will be integrated here.';
+  String get specificAnimalDesignWillBeHere =>
+      'The specific animal design will be integrated here.';
 
   @override
   String get addWifiInformationPage => '=======================';
@@ -1115,7 +1154,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get wifiInfoTitle => 'Wi-Fi Information';
 
   @override
-  String get wifiInfoDescription => 'In order for your GDOME device to communicate with you, it must be connected to your home network — the one that will be available when you’re away.';
+  String get wifiInfoDescription =>
+      'In order for your GDOME device to communicate with you, it must be connected to your home network — the one that will be available when you’re away.';
 
   @override
   String get wifiPasswordHint => 'Your Wi-Fi password';
@@ -1139,7 +1179,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get customConfigGiveNameTitle => 'Name Your Object';
 
   @override
-  String get customConfigGiveNameDescription => 'Your object is not related to plants. Choose a name to distinguish it in the list.';
+  String get customConfigGiveNameDescription =>
+      'Your object is not related to plants. Choose a name to distinguish it in the list.';
 
   @override
   String get customConfigInputLabel => 'Connected Object Name';
@@ -1169,7 +1210,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get faqFeedbackNoticeTitle => 'Your feedback helps us grow';
 
   @override
-  String get faqFeedbackNoticeSubtitle => 'Any suggestions? Help us improve GDOME.';
+  String get faqFeedbackNoticeSubtitle =>
+      'Any suggestions? Help us improve GDOME.';
 
   @override
   String get faqFeedbackNoticeButton => 'Share my experience';
@@ -1241,10 +1283,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get wifiModificationTitle => 'Wi-Fi modification';
 
   @override
-  String get wifiModificationSubtitle => 'Reconnect or change the device\'s network';
+  String get wifiModificationSubtitle =>
+      'Reconnect or change the device\'s network';
 
   @override
-  String get helpFaqObjectSubtitle => 'Frequently asked questions and device guide';
+  String get helpFaqObjectSubtitle =>
+      'Frequently asked questions and device guide';
 
   @override
   String get deleteObjectTitle => 'Delete this device';
@@ -1265,10 +1309,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get manualModeActive => 'MANUAL MODE ACTIVE';
 
   @override
-  String get autoModeDesc => 'Automatic mode is active: the pot will behave according to the optimal parameters defined for your plant.';
+  String get autoModeDesc =>
+      'Automatic mode is active: the pot will behave according to the optimal parameters defined for your plant.';
 
   @override
-  String get manualModeDesc => 'Warning! The pot will not make any watering decisions. This mode allows for remote monitoring and watering. Note that maintaining this permanent connection is particularly energy-consuming. To preserve battery autonomy, we advise you to use this feature with moderation and to regularly monitor your device\'s battery level.';
+  String get manualModeDesc =>
+      'Warning! The pot will not make any watering decisions. This mode allows for remote monitoring and watering. Note that maintaining this permanent connection is particularly energy-consuming. To preserve battery autonomy, we advise you to use this feature with moderation and to regularly monitor your device\'s battery level.';
 
   @override
   String get deleteDialogTitle => 'Delete settings';
@@ -1282,7 +1328,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get deleteSuccess => 'Profile successfully deleted';
 
   @override
-  String get deleteForbidden => 'Impossible: the device is connected and in AUTO mode.';
+  String get deleteForbidden =>
+      'Impossible: the device is connected and in AUTO mode.';
 
   @override
   String get deleteError => 'Error during deletion.';
@@ -1319,16 +1366,20 @@ class AppLocalizationsEn extends AppLocalizations {
   String get uvNoData => 'No brightness data received today.';
 
   @override
-  String get uvLowData => 'Low brightness today. Your plant lacks a bit of clarity to fully flourish.';
+  String get uvLowData =>
+      'Low brightness today. Your plant lacks a bit of clarity to fully flourish.';
 
   @override
-  String get uvMediumData => 'Gentle sunlight. A balanced light bath for your plant\'s energy.';
+  String get uvMediumData =>
+      'Gentle sunlight. A balanced light bath for your plant\'s energy.';
 
   @override
-  String get uvHighData => 'High exposure! Monitor the status of the leaves anyway, the sun is hitting hard today.';
+  String get uvHighData =>
+      'High exposure! Monitor the status of the leaves anyway, the sun is hitting hard today.';
 
   @override
-  String get uvExtremeData => 'Extreme radiation! Risk of burning. Protect your plant or move the object to the shade.';
+  String get uvExtremeData =>
+      'Extreme radiation! Risk of burning. Protect your plant or move the object to the shade.';
 
   @override
   String get uvDisplayNone => 'None';
@@ -1349,5 +1400,52 @@ class AppLocalizationsEn extends AppLocalizations {
   String get uvDisplayCritical => 'Critical!';
 
   @override
-  String get batteryLowWarning => 'Warning: Battery is low, please recharge your device.';
+  String get batteryLowWarning =>
+      'Warning: Battery is low, please recharge your device.';
+
+  @override
+  String get accountDeletionBlockedDialog => '=======================';
+
+  @override
+  String get accountDeletionBlockedTitle => 'Deletion impossible';
+
+  @override
+  String get accountDeletionBlockedDesc =>
+      'You cannot delete the account. Before doing so, you must first delete all Gdome objects associated with you.';
+
+  @override
+  String accountDeletionActiveProfiles(Object count) {
+    return 'Active object profiles: $count';
+  }
+
+  @override
+  String get understoodButton => 'Got it';
+
+  @override
+  String get myObjectsButton => 'My objects';
+
+  @override
+  String get deleteAccountDialog => '=======================';
+
+  @override
+  String get deleteAccountTitle => 'Permanent deletion';
+
+  @override
+  String deleteAccountWarning(Object pseudo) {
+    return 'You are about to permanently delete the account @$pseudo and its associated data. This action cannot be undone.';
+  }
+
+  @override
+  String deleteAccountConfirmPrompt(Object word) {
+    return 'Type $word to confirm:';
+  }
+
+  @override
+  String get deleteAccountConfirmWord => 'DELETE';
+
+  @override
+  String get cancelButton => 'Cancel';
+
+  @override
+  String get deleteAccountConfirmButton => 'Delete permanently';
 }
