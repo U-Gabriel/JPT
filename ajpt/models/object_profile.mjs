@@ -396,11 +396,6 @@ const DeleteObjectProfile = async ({ id_object_profile, id_person }) => {
 
     const { is_automatic, is_stable } = checkRes.rows[0];
 
-    // 2. Logique de blocage Sécurisée
-    if (is_automatic && is_stable) {
-      await client.query('ROLLBACK');
-      return { status: 403, message: "BLOCK_AUTO" };
-    }
 
     const successCode = (is_automatic && !is_stable) ? 202 : 200;
 
