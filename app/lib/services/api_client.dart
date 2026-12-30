@@ -42,7 +42,7 @@ class ApiClient {
     var response = await requestFn(currentHeaders);
 
     // On intercepte le 401 ET le 403
-    if (response.statusCode == 401 || response.statusCode == 403) {
+    if (response.statusCode == 401) {
       print("🔄 Code ${response.statusCode} détecté. Tentative de rafraîchissement du token...");
 
       final isRefreshed = await _safeTokenRefresh();

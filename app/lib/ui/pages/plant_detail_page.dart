@@ -316,7 +316,6 @@ class _PlantDetailPageState extends State<PlantDetailPage> {
         const SizedBox(height: 16),
         Container(
           decoration: BoxDecoration(
-            color: Colors.grey[50],
             borderRadius: BorderRadius.circular(20),
             border: Border.all(color: Colors.grey[200]!),
           ),
@@ -392,29 +391,33 @@ class _PlantDetailPageState extends State<PlantDetailPage> {
     required VoidCallback onTap,
     bool isDestructive = false,
   }) {
-    return ListTile(
-      leading: Container(
-        padding: const EdgeInsets.all(8),
-        decoration: BoxDecoration(
-          color: isDestructive ? Colors.red[50] : iconColor.withOpacity(0.1),
-          shape: BoxShape.circle,
-        ),
-        child: Icon(icon, color: isDestructive ? Colors.red[700] : iconColor, size: 22),
-      ),
-      title: Text(
-        title,
-        style: TextStyle(
-          fontSize: 15,
-          fontWeight: FontWeight.w600,
-          color: isDestructive ? Colors.red[700] : Colors.black87,
-        ),
-      ),
-      subtitle: Text(
-        subtitle,
-        style: TextStyle(fontSize: 12, color: Colors.grey[600]),
-      ),
-      trailing: Icon(Icons.chevron_right, color: Colors.grey[400], size: 20),
-      onTap: onTap,
+    return Material(
+        color: Colors.transparent,
+
+        child:ListTile(
+          leading: Container(
+            padding: const EdgeInsets.all(8),
+            decoration: BoxDecoration(
+              color: isDestructive ? Colors.red[50] : iconColor.withOpacity(0.1),
+              shape: BoxShape.circle,
+            ),
+            child: Icon(icon, color: isDestructive ? Colors.red[700] : iconColor, size: 22),
+          ),
+          title: Text(
+            title,
+            style: TextStyle(
+              fontSize: 15,
+              fontWeight: FontWeight.w600,
+              color: isDestructive ? Colors.red[700] : Colors.black87,
+            ),
+          ),
+          subtitle: Text(
+            subtitle,
+            style: TextStyle(fontSize: 12, color: Colors.grey[600]),
+          ),
+          trailing: Icon(Icons.chevron_right, color: Colors.grey[400], size: 20),
+          onTap: onTap,
+        )
     );
   }
 
@@ -740,26 +743,29 @@ class _PlantDetailPageState extends State<PlantDetailPage> {
     required String subtitle,
     required VoidCallback onTap,
   }) {
-    return ListTile(
-      contentPadding: const EdgeInsets.symmetric(vertical: 6, horizontal: 8),
-      leading: Container(
-        padding: const EdgeInsets.all(8),
-        decoration: BoxDecoration(
-          color: iconColor.withOpacity(0.1),
-          shape: BoxShape.circle,
-        ),
-        child: Icon(icon, color: iconColor, size: 22),
-      ),
-      title: Text(
-        title,
-        style: const TextStyle(fontSize: 15, fontWeight: FontWeight.bold, color: Colors.black87),
-      ),
-      subtitle: Text(
-        subtitle,
-        style: TextStyle(fontSize: 12, color: Colors.grey[600]),
-      ),
-      trailing: Icon(Icons.chevron_right, color: Colors.grey[400], size: 20),
-      onTap: onTap,
+    return Material(
+        color: Colors.transparent,
+        child:ListTile(
+          contentPadding: const EdgeInsets.symmetric(vertical: 6, horizontal: 8),
+          leading: Container(
+            padding: const EdgeInsets.all(8),
+            decoration: BoxDecoration(
+              color: iconColor.withOpacity(0.1),
+              shape: BoxShape.circle,
+            ),
+            child: Icon(icon, color: iconColor, size: 22),
+          ),
+          title: Text(
+            title,
+            style: const TextStyle(fontSize: 15, fontWeight: FontWeight.bold, color: Colors.black87),
+          ),
+          subtitle: Text(
+            subtitle,
+            style: TextStyle(fontSize: 12, color: Colors.grey[600]),
+          ),
+          trailing: Icon(Icons.chevron_right, color: Colors.grey[400], size: 20),
+          onTap: onTap,
+        )
     );
   }
 }
